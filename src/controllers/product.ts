@@ -487,11 +487,11 @@ export const getNewArrivals = TryCatch(async (req, res, next) => {
     });
   }
 
-  const oneWeekAgo = new Date();
-  oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+  const oneMonthAgo = new Date();
+  oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
 
   const fetchedProducts = await Product.find({
-    createdAt: { $gte: oneWeekAgo },
+    createdAt: { $gte: oneMonthAgo },
   }).sort({ createdAt: -1 });
 
   await redis.set("new-arrivals", JSON.stringify(fetchedProducts), "EX", redisTTL);
